@@ -5,3 +5,32 @@ html[data-kiosk-app="wisdom"] .edu-wisdom-output .edu-output-header .edu-header-
 html[data-kiosk-app="wisdom"].kiosk-output .edu-wisdom-output .web-shell{padding:0!important}
 html[data-kiosk-app="wisdom"]:is(.nsp-output,.kiosk-output) .edu-wisdom-output [data-edu-source-details]{display:none!important}
 .edu-wisdom-output #publication-status{position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;box-sizing:border-box;text-align:center;font:18px/1.5 system-ui,sans-serif;background:var(--ev-bg,#f8f0f3);color:var(--ev-text,#51313f);z-index:1}
+
+/* A published NSP segment is scaled inside a browser viewport. The native preview
+   instead has the segment as its viewport. Keep compact Wisdom measurements equal. */
+html[data-kiosk-app="wisdom"][data-output-mode="nsp"][data-wisdom-published-compact] .edu-wisdom-output .web-shell{
+ padding:clamp(10px,calc(var(--wisdom-segment-vmin)*1.5),28px);
+}
+html[data-kiosk-app="wisdom"][data-output-mode="nsp"][data-wisdom-published-compact] .edu-wisdom-output .panel{
+ gap:clamp(8px,calc(var(--wisdom-segment-vmin)*1.4),28px);
+}
+html[data-kiosk-app="wisdom"][data-output-mode="nsp"][data-wisdom-published-compact] .edu-wisdom-output #display .wisdom-quotation{
+ padding:clamp(20px,calc(var(--wisdom-segment-vmin)*5),96px)!important;
+ gap:clamp(16px,calc(var(--wisdom-segment-vmin)*3),48px)!important;
+}
+html[data-kiosk-app="wisdom"][data-output-mode="nsp"][data-wisdom-published-compact] .wisdom-quotation::before{
+ font-size:clamp(180px,calc(var(--wisdom-segment-vmin)*35),640px);
+}
+html[data-kiosk-app="wisdom"][data-output-mode="nsp"][data-wisdom-published-compact] .wisdom-category{
+ font-size:clamp(14px,calc(var(--wisdom-segment-vmin)*1.8),36px);
+}
+html[data-kiosk-app="wisdom"][data-output-mode="nsp"][data-wisdom-published-compact] .edu-wisdom-output #display .content>.quote{
+ font-size:clamp(38px,calc(var(--wisdom-segment-vmin)*6),144px)!important;
+ line-height:1.18!important;
+}
+html[data-kiosk-app="wisdom"][data-output-mode="nsp"][data-wisdom-published-compact] .edu-wisdom-output #display .content>.quote[data-length="long"]{
+ font-size:clamp(28px,calc(var(--wisdom-segment-vmin)*4.5),100px)!important;
+}
+html[data-kiosk-app="wisdom"][data-output-mode="nsp"][data-wisdom-published-compact] .edu-wisdom-output .attribution .author{
+ font-size:clamp(22px,calc(var(--wisdom-segment-vmin)*2.8),64px)!important;
+}
