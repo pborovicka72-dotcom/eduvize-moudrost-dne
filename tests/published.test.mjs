@@ -9,7 +9,7 @@ const nodes=new Map();
 const node=()=>({hidden:false,textContent:'',dataset:{},style:{setProperty(){},removeProperty(){}},classList:{toggle(){}},removeAttribute(k){delete this[k];},toggleAttribute(){},querySelector(selector){if(selector==='.footer-caption')return document.getElementById('footer-caption');if(selector==='#footer-source')return document.getElementById('footer-source');if(selector==='#footer-meta')return document.getElementById('footer-meta');return null;}});
 const document={hidden:false,getElementById:id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},querySelector:()=>shell,documentElement:node()};
 const shell=node();
-const window={document,innerWidth:3840,innerHeight:2160,addEventListener(){},EduvizeOutputRuntime:{start:o=>{options=o;}}};
+const window={document,innerWidth:3840,innerHeight:2160,addEventListener(){},EduvizeWisdomLayout:{setGeometry(){},applyPublished(){}},EduvizeOutputRuntime:{start:o=>{options=o;}}};
 const context={window,document,URL,Intl,Date,Object,Number,Math,Set,Error,setInterval:()=>{intervals.add(++count);return count;},clearInterval:id=>intervals.delete(id)};
 vm.runInNewContext(selector,context);
 vm.runInNewContext(renderer,context);
