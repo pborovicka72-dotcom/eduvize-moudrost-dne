@@ -20,7 +20,7 @@ function size(){
  // CSS viewport units refer to the browser, while this output is painted in a scaled NSP segment.
  // Give compact publications the same sizing reference as the native segment preview.
  const compact=p.mode==='nsp'&&m.geometry.short<720;
- html.toggleAttribute('data-wisdom-published-compact',compact);
+ html.toggleAttribute('data-wisdom-compact',compact);
  if(compact)html.style.setProperty('--wisdom-segment-vmin',m.geometry.short/100+'px');
  else html.style.removeProperty('--wisdom-segment-vmin');
  for(const mode of ['web','nsp','kiosk'])html.classList.toggle(mode+'-output',p.mode===mode);
