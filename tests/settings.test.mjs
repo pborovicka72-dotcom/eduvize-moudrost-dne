@@ -4,9 +4,9 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const source=file=>readFileSync(new URL('../assets/'+file,import.meta.url),'utf8');
 function environment(saved={},query=''){
- const data=new Map(Object.entries(saved)),nodes=Object.fromEntries(['display','quote','author','topic','work','sourceLink','footer'].map(k=>[k,{dataset:{},removeAttribute(){}}]));
+ const data=new Map(Object.entries(saved)),nodes=Object.fromEntries(['display','quote','author','topic','work','sourceLink','footer','footer-source','footer-meta','footer-caption'].map(k=>[k,{dataset:{},removeAttribute(){},querySelector(selector){return nodes[selector==='.footer-caption'?'footer-caption':selector.slice(1)]||null;}}]));
  const window={addEventListener(){}},context={window,document:{baseURI:'https://test.skola.eduvize.cz/eduvize-moudrost-dne/index.html',getElementById:k=>nodes[k]},location:{href:'https://test.skola.eduvize.cz/eduvize-moudrost-dne/index.html'+query,search:query},localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},URL,URLSearchParams,console,setInterval(){},fetch:async()=>({ok:true,json:async()=>[{id:'a',language:'cs',text:'Citát A',author:'Autor A',topic:'A'},{id:'b',language:'cs',text:'Citát B',author:'Autor B',topic:'B'}]})};
- vm.createContext(context);vm.runInContext(source('settings.js'),context);vm.runInContext(source('wisdom.js'),context);
+ vm.createContext(context);vm.runInContext(source('settings.js'),context);vm.runInContext(source('wisdom-selection.js'),context);vm.runInContext(source('wisdom.js'),context);
  return {window,context,nodes,data};
 }
 test('public output ignores foreign local filters, including empty URL selections',async()=>{
@@ -31,3 +31,4 @@ test('validate the complete cloud configuration before any form mutation',()=>{
  assert.equal(s.validate(valid),valid);
  for(const change of [{schemaVersion:2},{topics:['unknown']},{authors:['Autor A','Autor A']},{segment:{orientation:'landscape',style:999,block:1}},{values:{...valid.values,dailyCount:4}}])assert.throws(()=>s.validate({...valid,...change}));
 });
+

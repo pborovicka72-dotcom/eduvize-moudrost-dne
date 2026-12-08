@@ -2,13 +2,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync(new URL('../assets/published.js',import.meta.url),'utf8');
+const selector=fs.readFileSync(new URL('../assets/wisdom-selection.js',import.meta.url),'utf8');
 let options,intervals=new Set(),count=0;
 const nodes=new Map();
-const node=()=>({hidden:false,textContent:'',dataset:{},style:{setProperty(){},removeProperty(){}},classList:{toggle(){}},removeAttribute(k){delete this[k];}});
+const node=()=>({hidden:false,textContent:'',dataset:{},style:{setProperty(){},removeProperty(){}},classList:{toggle(){}},removeAttribute(k){delete this[k];},toggleAttribute(){},querySelector(selector){if(selector==='.footer-caption')return document.getElementById('footer-caption');if(selector==='#footer-source')return document.getElementById('footer-source');if(selector==='#footer-meta')return document.getElementById('footer-meta');return null;}});
 const document={hidden:false,getElementById:id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},querySelector:()=>shell,documentElement:node()};
 const shell=node();
 const window={document,innerWidth:3840,innerHeight:2160,addEventListener(){},EduvizeOutputRuntime:{start:o=>{options=o;}}};
-vm.runInNewContext(source,{window,document,URL,Intl,Date,Object,Number,Math,Set,Error,setInterval:()=>{intervals.add(++count);return count;},clearInterval:id=>intervals.delete(id)});
+const context={window,document,URL,Intl,Date,Object,Number,Math,Set,Error,setInterval:()=>{intervals.add(++count);return count;},clearInterval:id=>intervals.delete(id)};
+vm.runInNewContext(selector,context);
+vm.runInNewContext(source,context);
 const settings={dailyCount:3,authorRepeat:'avoid',showSourceLink:true};
 const quotes=Array.from({length:6},(_,i)=>({id:String(i),text:'Quote '+i,author:'Author '+(i%3),topic:'Topic',work_title:'Book',source:'Approved source',source_url:'https://example.org/citation'}));
 const payload={settings,quotes};
@@ -26,6 +29,8 @@ for(const mode of ['nsp','kiosk','web']){
  options.render({payload,presentation:{mode,interaction:'display'}},metrics,{signal:controller.signal});
  assert.equal(intervals.size,1);assert.equal(document.getElementById('sourceLink').href,undefined);
  assert.match(document.getElementById('quote').textContent,/^Quote /);
+ assert.equal(document.getElementById('footer-caption').textContent,'');
+ assert.equal(document.getElementById('footer-source').textContent,'Původ citátu: Approved source');
  controller.abort();assert.equal(intervals.size,0);
 }
 options.render({payload,presentation:{mode:'web',interaction:'interactive'}},metrics,{signal:new AbortController().signal});
@@ -35,4 +40,4 @@ assert.throws(()=>options.render({payload:{settings,quotes:[]},presentation:{mod
 const html=fs.readFileSync(new URL('../published.html',import.meta.url),'utf8');
 for(const banned of ['admin-auth','active-theme','output-modes','segment-display','assets/wisdom.js','assets/settings.js','localStorage','edu-profile'])assert.equal(html.includes(banned),false,banned);
 assert.equal(source.includes('fetch('),false,'Renderer uses snapshot, never private APIs or external fetch');
-console.log('Wisdom renderer: timezone, rotation, modes, abort/clear, display-only source policy and isolated dependency checks passed');
+console.log('Wisdom renderer: timezone, rotation, modes, footer, abort/clear and isolated dependency checks passed');
