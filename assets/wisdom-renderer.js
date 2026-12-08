@@ -7,15 +7,6 @@ function setGeometry({mode,short}){
  html.toggleAttribute('data-wisdom-compact',compact);
  if(compact)html.style.setProperty('--wisdom-segment-vmin',side/100+'px');
  else html.style.removeProperty('--wisdom-segment-vmin');
- // The published shell is scaled inside a browser window. Footer units must
- // refer to the physical segment, just as they do in the native live preview.
- if(mode!=='web'&&Number.isFinite(side)&&side>0){
-  html.style.setProperty('--edu-footer-text-size',Math.max(18,Math.min(28,side*.015))+'px');
-  html.style.setProperty('--edu-footer-control-size',Math.max(48,Math.min(76,side*.038))+'px');
- }else{
-  html.style.removeProperty('--edu-footer-text-size');
-  html.style.removeProperty('--edu-footer-control-size');
- }
 }
 function render(quote){
  const q=quote||null;

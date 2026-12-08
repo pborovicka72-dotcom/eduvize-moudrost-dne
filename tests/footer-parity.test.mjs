@@ -21,7 +21,7 @@ test('all Wisdom output pages keep the same global footer structure and assets',
     assert.match(page, /output-header\.css/);
     assert.match(page, /output-integrity\.css/);
     assert.match(page, /wisdom-selection\.js\?v=20261208-shared-footer-r2/);
-    assert.match(page, /wisdom-renderer\.js\?v=20261208-footer-geometry-r1/);
+    assert.match(page, /wisdom-renderer\.js\?v=20261208-shared-footer-geometry-r1/);
   }
 });
 
