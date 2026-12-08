@@ -13,5 +13,5 @@ assert.ok(html.includes('class="footer edu-output-footer"'));
 assert.ok(html.includes('output-integrity.css'));
 assert.ok(js.includes('EduvizeWisdomSelection.renderFooter'));
 const fontBlocks=css.match(/[^{}]+\{[^}]*font-size:[^}]*\}/g)||[];
-assert.ok(fontBlocks.every(block=>block.includes('[data-wisdom-published-compact]')&&!/footer/i.test(block)),'Application font sizing is limited to justified compact NSP geometry');
+assert.ok(fontBlocks.every(block=>block.includes('[data-wisdom-compact]')&&!/footer/i.test(block)),'Application font sizing is limited to justified compact NSP geometry');
 console.log('Wisdom source format alignment: centered canvas, native header/font and global footer PASS (not visual/browser acceptance)');
