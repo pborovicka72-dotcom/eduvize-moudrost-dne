@@ -1,0 +1,23 @@
+/* The same DOM rendering and segment sizing for preview and publication. */
+(function(root){'use strict';
+const $=id=>document.getElementById(id);
+function setGeometry({mode,short}){
+ const compact=mode==='nsp'&&Number(short)<720;
+ const html=document.documentElement;
+ html.toggleAttribute('data-wisdom-compact',compact);
+ if(compact)html.style.setProperty('--wisdom-segment-vmin',Number(short)/100+'px');
+ else html.style.removeProperty('--wisdom-segment-vmin');
+}
+function render(quote){
+ const q=quote||null;
+ $('quote').textContent=q?.text||'Pro zvolené nastavení nejsou dostupné citáty.';
+ $('quote').dataset.length=q?.text?.length>300?'long':q?.text?.length>170?'medium':'short';
+ $('author').textContent=q?.author||'';
+ $('topic').textContent=q?.topic||'';
+ const title=String(q?.work_title||'').trim();
+ $('work').textContent=/^(Rozhovor nebo doložený veřejný výrok|.*u zahraničních autorů český překlad)/i.test(title)?'':title;
+ $('work').hidden=!$('work').textContent;
+ root.EduvizeWisdomSelection.renderFooter($('footer'),q);
+}
+root.EduvizeWisdomRenderer=Object.freeze({render,setGeometry});
+})(window);
