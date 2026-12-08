@@ -2,34 +2,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
-
 const source=readFileSync(new URL('../assets/wisdom-renderer.js',import.meta.url),'utf8');
-
-function renderGeometry(browserShort,segmentShort,mode='nsp'){
- const values=new Map();
- const html={toggleAttribute(){},style:{
-  setProperty:(key,value)=>values.set(key,value),
-  removeProperty:key=>values.delete(key)
- }};
- const window={innerHeight:browserShort,document:{documentElement:html}};
- vm.runInNewContext(source,{window,document:window.document,Number,Math,Object});
- window.EduvizeWisdomRenderer.setGeometry({mode,short:segmentShort});
- return values;
-}
-
-test('Wisdom delegates footer sizing to the shared output layer',()=>{
- for(const short of [488,1080,2160]){
-  const live=renderGeometry(short,short);
-  const published=renderGeometry(1800,short);
-  assert.deepEqual(published,live);
-  assert.equal(live.has('--edu-footer-text-size'),false);
-  assert.equal(live.has('--edu-footer-control-size'),false);
- }
- assert.equal(renderGeometry(488,488).get('--wisdom-segment-vmin'),'4.88px');
-});
-
-test('ordinary web page leaves footer sizing to its responsive CSS',()=>{
- const web=renderGeometry(900,900,'web');
- assert.equal(web.has('--edu-footer-text-size'),false);
- assert.equal(web.has('--edu-footer-control-size'),false);
+test('Wisdom renderer delegates geometry to the shared output layer',()=>{
+ const calls=[];
+ const window={EduvizeWisdomLayout:{setGeometry:value=>calls.push(value)}};
+ vm.runInNewContext(source,{window,document:{getElementById(){}}});
+ window.EduvizeWisdomRenderer.setGeometry({mode:'nsp',short:488});
+ assert.equal(calls.length,1);
+ assert.equal(calls[0].mode,'nsp');
+ assert.equal(calls[0].short,488);
 });

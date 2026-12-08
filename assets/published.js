@@ -10,23 +10,7 @@ function show(){
 }
 function size(){
  if(!current)return;
- const {presentation:p,metrics:m}=current,html=document.documentElement;
- // CSS viewport units refer to the browser, while this output is painted in a scaled NSP segment.
- // Give compact publications the same sizing reference as the native segment preview.
- root.EduvizeWisdomRenderer.setGeometry({mode:p.mode,short:m.geometry.short});
- for(const mode of ['web','nsp','kiosk'])html.classList.toggle(mode+'-output',p.mode===mode);
- if(p.mode==='web'&&!shell.querySelector('.edu-web-header'))root.EduvizeBrand?.mount('web');
- html.dataset.secondarySources=p.mode!=='web'&&(m.geometry.width/m.geometry.height>=2.7||(m.geometry.width<=1200&&m.geometry.height<=720))?'hidden':'visible';
- for(const [k,v] of Object.entries(m.header))shell.style.setProperty('--edu-header-'+k,v+'px');
- for(const [k,v] of Object.entries(m.text))shell.style.setProperty('--edu-text-'+k,v+'px');
- root.EduvizeWisdomPublishedHeaderMetrics={width:m.geometry?.width||root.innerWidth,height:m.geometry?.height||root.innerHeight,header:m.header};
- if(p.mode==='web'){
-  for(const k of ['width','height','min-height','position','left','top','transform','transform-origin'])shell.style.removeProperty(k);
- }else{
-  const w=m.geometry.width,h=m.geometry.height;
-  Object.assign(shell.style,{width:w+'px',height:h+'px',minHeight:'0',position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%) scale('+Math.min(root.innerWidth/w,root.innerHeight/h)+')',transformOrigin:'center center'});
- }
- root.EduvizeOutputHeader?.update?.();
+ root.EduvizeWisdomLayout.applyPublished({shell,presentation:current.presentation,metrics:current.metrics});
 }
 function verify(payload){
  if(!payload?.settings||!Array.isArray(payload.quotes)||!payload.quotes.length||payload.quotes.length>1000||!Number.isInteger(payload.settings.dailyCount)||payload.settings.dailyCount<1||payload.settings.dailyCount>3)throw Error('Invalid Wisdom publication');
