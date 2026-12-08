@@ -2,11 +2,7 @@
 (function(root){'use strict';
 const $=id=>document.getElementById(id);
 function setGeometry({mode,short}){
- const side=Number(short),compact=mode==='nsp'&&side<720;
- const html=document.documentElement;
- html.toggleAttribute('data-wisdom-compact',compact);
- if(compact)html.style.setProperty('--wisdom-segment-vmin',side/100+'px');
- else html.style.removeProperty('--wisdom-segment-vmin');
+ root.EduvizeWisdomLayout.setGeometry({mode,short});
 }
 function render(quote){
  const q=quote||null;
