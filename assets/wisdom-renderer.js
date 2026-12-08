@@ -10,6 +10,8 @@ function setGeometry({mode,short}){
 }
 function render(quote){
  const q=quote||null;
+ const loading=document.getElementById('wisdom-loading');
+ if(loading)loading.hidden=true;
  $('quote').textContent=q?.text||'Pro zvolené nastavení nejsou dostupné citáty.';
  $('quote').dataset.length=q?.text?.length>300?'long':q?.text?.length>170?'medium':'short';
  $('author').textContent=q?.author||'';
