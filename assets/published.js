@@ -12,7 +12,7 @@ function show(){
  const title=q.work_title.trim();$('work').textContent=/^(Rozhovor nebo doložený veřejný výrok|.*u zahraničních autorů český překlad)/i.test(title)?'':title;
  $('work').hidden=!$('work').textContent;
 
- $('footer-source').textContent=q.source?'Původ citátu: '+q.source:'';$('footer-meta').hidden=!q.source;
+ root.EduvizeWisdomSelection.renderFooter($('footer'),q);
 }
 function size(){
  if(!current)return;
@@ -51,7 +51,7 @@ try{root.EduvizeOutputRuntime.start({appId:'wisdom',
   signal.addEventListener('abort',stop,{once:true});shell.hidden=false;status.hidden=true;size();show();
   timer=setInterval(()=>{if(!document.hidden)show();},60000);
  },
- clear(){stop();shell.hidden=true;for(const id of ['quote','author','topic','work','footer-source'])$(id).textContent='';$('footer-meta').hidden=true;status.hidden=false;status.textContent='Výstup není dostupný.';},
+ clear(){stop();shell.hidden=true;for(const id of ['quote','author','topic','work'])$(id).textContent='';root.EduvizeWisdomSelection.renderFooter($('footer'),null);status.hidden=false;status.textContent='Výstup není dostupný.';},
  onError(){if(!current){status.hidden=false;status.textContent='Výstup se nepodařilo ověřit. Zkusíme to znovu.';}}
 });}catch{stop();shell.hidden=true;status.hidden=false;status.textContent='Výstup není dostupný.';}
 })(window);
