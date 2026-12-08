@@ -15,10 +15,11 @@ function choose(payload,now=new Date()){
 }
 function renderFooter(footer,quote){
  const source=footer.querySelector('#footer-source'),meta=footer.querySelector('#footer-meta');
- if(!source||!meta||!footer.querySelector('.footer-caption'))throw Error('Wisdom footer structure is missing');
+ if(!source||!meta)throw Error('Wisdom footer structure is missing');
  const provenance=String(quote?.source||'').trim();
  source.textContent=provenance?'Původ citátu: '+provenance:'';
  meta.hidden=!provenance;
+ footer.hidden=!provenance;
  footer.dataset.rights=String(quote?.license||quote?.rights||'');
 }
 root.EduvizeWisdomSelection=Object.freeze({clock,choose,renderFooter});
