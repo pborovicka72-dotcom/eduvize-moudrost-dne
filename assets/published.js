@@ -6,23 +6,14 @@ function stop(){clearInterval(timer);timer=null;current=null;}
 const {choose,clock}=root.EduvizeWisdomSelection;
 function show(){
  if(!current)return;
- const q=choose(current.payload),s=current.payload.settings;
- $('quote').textContent=q.text;$('author').textContent=q.author;$('topic').textContent=q.topic;
- $('quote').dataset.length=q.text.length>300?'long':q.text.length>170?'medium':'short';
- const title=q.work_title.trim();$('work').textContent=/^(Rozhovor nebo doložený veřejný výrok|.*u zahraničních autorů český překlad)/i.test(title)?'':title;
- $('work').hidden=!$('work').textContent;
-
- root.EduvizeWisdomSelection.renderFooter($('footer'),q);
+ root.EduvizeWisdomRenderer.render(choose(current.payload));
 }
 function size(){
  if(!current)return;
  const {presentation:p,metrics:m}=current,html=document.documentElement;
  // CSS viewport units refer to the browser, while this output is painted in a scaled NSP segment.
  // Give compact publications the same sizing reference as the native segment preview.
- const compact=p.mode==='nsp'&&m.geometry.short<720;
- html.toggleAttribute('data-wisdom-compact',compact);
- if(compact)html.style.setProperty('--wisdom-segment-vmin',m.geometry.short/100+'px');
- else html.style.removeProperty('--wisdom-segment-vmin');
+ root.EduvizeWisdomRenderer.setGeometry({mode:p.mode,short:m.geometry.short});
  for(const mode of ['web','nsp','kiosk'])html.classList.toggle(mode+'-output',p.mode===mode);
  if(p.mode==='web'&&!shell.querySelector('.edu-web-header'))root.EduvizeBrand?.mount('web');
  html.dataset.secondarySources=p.mode!=='web'&&(m.geometry.width/m.geometry.height>=2.7||(m.geometry.width<=1200&&m.geometry.height<=720))?'hidden':'visible';
@@ -51,7 +42,7 @@ try{root.EduvizeOutputRuntime.start({appId:'wisdom',
   signal.addEventListener('abort',stop,{once:true});shell.hidden=false;status.hidden=true;size();show();
   timer=setInterval(()=>{if(!document.hidden)show();},60000);
  },
- clear(){stop();shell.hidden=true;for(const id of ['quote','author','topic','work'])$(id).textContent='';root.EduvizeWisdomSelection.renderFooter($('footer'),null);status.hidden=false;status.textContent='Výstup není dostupný.';},
+ clear(){stop();shell.hidden=true;root.EduvizeWisdomRenderer.render(null);$('quote').textContent='';status.hidden=false;status.textContent='Výstup není dostupný.';},
  onError(){if(!current){status.hidden=false;status.textContent='Výstup se nepodařilo ověřit. Zkusíme to znovu.';}}
 });}catch{stop();shell.hidden=true;status.hidden=false;status.textContent='Výstup není dostupný.';}
 })(window);

@@ -21,15 +21,18 @@ test('all Wisdom output pages keep the same global footer structure and assets',
     assert.match(page, /output-header\.css/);
     assert.match(page, /output-integrity\.css/);
     assert.match(page, /wisdom-selection\.js\?v=20261208-shared-footer-r2/);
+    assert.match(page, /wisdom-renderer\.js\?v=20261208-preview-renderer-r1/);
   }
 });
 
-test('preview and publication both use the shared footer renderer', () => {
+test('preview and publication both use the shared content renderer', () => {
   for (const file of ['assets/wisdom.js', 'assets/published.js']) {
     const script = read(file);
-    assert.match(script, /EduvizeWisdomSelection\.renderFooter\(/);
+    assert.match(script, /EduvizeWisdomRenderer\.render\(/);
+    assert.match(script, /EduvizeWisdomRenderer\.setGeometry\(/);
     assert.doesNotMatch(script, /footer\.textContent\s*=/);
   }
+  assert.match(read('assets/wisdom-renderer.js'), /EduvizeWisdomSelection\.renderFooter\(/);
 });
 
 test('shared footer renderer preserves the global layout with and without provenance', () => {

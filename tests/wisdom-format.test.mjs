@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const js=fs.readFileSync(new URL('../assets/published.js',import.meta.url),'utf8');
+const renderer=fs.readFileSync(new URL('../assets/wisdom-renderer.js',import.meta.url),'utf8');
 const css=fs.readFileSync(new URL('../assets/published.css',import.meta.url),'utf8');
 const html=fs.readFileSync(new URL('../published.html',import.meta.url),'utf8');
 assert.ok(js.includes("top:'50%',transform:'translate(-50%,-50%) scale('"));
@@ -11,7 +12,8 @@ assert.ok(css.includes('font-family:var(--edu-admin-font,system-ui)'));
 assert.ok(css.includes('.kiosk-output .edu-wisdom-output .web-shell{padding:0!important}'));
 assert.ok(html.includes('class="footer edu-output-footer"'));
 assert.ok(html.includes('output-integrity.css'));
-assert.ok(js.includes('EduvizeWisdomSelection.renderFooter'));
+assert.ok(js.includes('EduvizeWisdomRenderer.render'));
+assert.ok(renderer.includes('EduvizeWisdomSelection.renderFooter'));
 const fontBlocks=css.match(/[^{}]+\{[^}]*font-size:[^}]*\}/g)||[];
 assert.ok(fontBlocks.every(block=>block.includes('[data-wisdom-compact]')&&!/footer/i.test(block)),'Application font sizing is limited to justified compact NSP geometry');
 console.log('Wisdom source format alignment: centered canvas, native header/font and global footer PASS (not visual/browser acceptance)');
