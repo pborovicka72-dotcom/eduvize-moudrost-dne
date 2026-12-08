@@ -3,19 +3,7 @@
 const $=id=>document.getElementById(id),shell=document.querySelector('.web-shell'),status=$('publication-status');
 let timer=null,current=null;
 function stop(){clearInterval(timer);timer=null;current=null;}
-function hash(text){let h=2166136261;for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619);return h>>>0;}
-function clock(now=new Date()){
- const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));
- return {day:p.year+'-'+p.month+'-'+p.day,minutes:Number(p.hour)*60+Number(p.minute)};
-}
-function choose(payload,now){
- const {day,minutes}=clock(now),s=payload.settings;
- const pool=[...payload.quotes].sort((a,b)=>hash(day+'|'+a.id)-hash(day+'|'+b.id)||a.id.localeCompare(b.id));
- const count=Math.min(s.dailyCount,pool.length),quotes=[],authors=new Set();
- for(const q of pool){if(quotes.length===count)break;if(s.authorRepeat==='avoid'&&authors.has(q.author)&&pool.length>count)continue;quotes.push(q);authors.add(q.author);}
- for(const q of pool){if(quotes.length===count)break;if(!quotes.includes(q))quotes.push(q);}
- return quotes[Math.min(count-1,Math.floor(minutes/(1440/count)))];
-}
+const {choose,clock}=root.EduvizeWisdomSelection;
 function show(){
  if(!current)return;
  const q=choose(current.payload),s=current.payload.settings;
@@ -24,7 +12,7 @@ function show(){
  const title=q.work_title.trim();$('work').textContent=/^(Rozhovor nebo doložený veřejný výrok|.*u zahraničních autorů český překlad)/i.test(title)?'':title;
  $('work').hidden=!$('work').textContent;
 
- $('footer').textContent=q.source?'Původ citátu: '+q.source:'';$('footer').hidden=!q.source;
+ $('footer-source').textContent=q.source?'Původ citátu: '+q.source:'';$('footer-meta').hidden=!q.source;
 }
 function size(){
  if(!current)return;
@@ -62,7 +50,7 @@ try{root.EduvizeOutputRuntime.start({appId:'wisdom',
   signal.addEventListener('abort',stop,{once:true});shell.hidden=false;status.hidden=true;size();show();
   timer=setInterval(()=>{if(!document.hidden)show();},60000);
  },
- clear(){stop();shell.hidden=true;for(const id of ['quote','author','topic','work','footer'])$(id).textContent='';status.hidden=false;status.textContent='Výstup není dostupný.';},
+ clear(){stop();shell.hidden=true;for(const id of ['quote','author','topic','work','footer-source'])$(id).textContent='';$('footer-meta').hidden=true;status.hidden=false;status.textContent='Výstup není dostupný.';},
  onError(){if(!current){status.hidden=false;status.textContent='Výstup se nepodařilo ověřit. Zkusíme to znovu.';}}
 });}catch{stop();shell.hidden=true;status.hidden=false;status.textContent='Výstup není dostupný.';}
 })(window);
