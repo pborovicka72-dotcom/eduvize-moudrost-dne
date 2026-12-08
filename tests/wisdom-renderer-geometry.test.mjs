@@ -17,16 +17,15 @@ function renderGeometry(browserShort,segmentShort,mode='nsp'){
  return values;
 }
 
-test('NSP footer keeps the live segment measurements inside a larger public browser',()=>{
+test('Wisdom delegates footer sizing to the shared output layer',()=>{
  for(const short of [488,1080,2160]){
   const live=renderGeometry(short,short);
   const published=renderGeometry(1800,short);
   assert.deepEqual(published,live);
-  assert.ok(live.has('--edu-footer-text-size'));
-  assert.ok(live.has('--edu-footer-control-size'));
+  assert.equal(live.has('--edu-footer-text-size'),false);
+  assert.equal(live.has('--edu-footer-control-size'),false);
  }
- assert.equal(renderGeometry(488,488).get('--edu-footer-text-size'),'18px');
- assert.equal(renderGeometry(488,488).get('--edu-footer-control-size'),'48px');
+ assert.equal(renderGeometry(488,488).get('--wisdom-segment-vmin'),'4.88px');
 });
 
 test('ordinary web page leaves footer sizing to its responsive CSS',()=>{
