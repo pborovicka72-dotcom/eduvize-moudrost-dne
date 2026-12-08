@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const pages = ['index.html', 'signage.html', 'published.html'].map(read);
-const footer = source => source.match(/<footer class="footer edu-output-footer" id="footer">[\s\S]*?<\/footer>/)?.[0];
+const footer = source => source.match(/<footer class="footer edu-output-footer" id="footer" data-edu-footer-quiet>[\s\S]*?<\/footer>/)?.[0];
 
 test('all Wisdom outputs use the same DOM contract and shared view', () => {
  for (const page of pages) {
