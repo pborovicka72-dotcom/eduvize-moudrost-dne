@@ -13,14 +13,5 @@ function choose(payload,now=new Date()){
  for(const quote of pool){if(selected.length===count)break;if(!selected.includes(quote))selected.push(quote);}
  return selected[Math.min(count-1,Math.floor(minutes/(1440/count)))];
 }
-function renderFooter(footer,quote){
- const source=footer.querySelector('#footer-source'),meta=footer.querySelector('#footer-meta');
- if(!source||!meta)throw Error('Wisdom footer structure is missing');
- const provenance=String(quote?.source||'').trim();
- source.textContent=provenance?'Původ citátu: '+provenance:'';
- meta.hidden=!provenance;
- footer.hidden=!provenance;
- footer.dataset.rights=String(quote?.license||quote?.rights||'');
-}
-root.EduvizeWisdomSelection=Object.freeze({clock,choose,renderFooter});
+root.EduvizeWisdomSelection=Object.freeze({clock,choose});
 })(window);
