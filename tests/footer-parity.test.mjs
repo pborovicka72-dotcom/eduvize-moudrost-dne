@@ -9,8 +9,10 @@ const footer = source => source.match(/<footer class="footer edu-output-footer" 
 test('all Wisdom outputs use the same DOM contract and shared view', () => {
  for (const page of pages) {
   assert.equal(footer(page), footer(pages[0]));
-  assert.match(page, /editorial-output\.js\?v=20261208-wisdom-footer-r4/);
-  assert.match(page, /output-header\.css\?v=20261208-wisdom-frame-r5/);
+  assert.match(page, /editorial-output\.js\?v=20261209-wisdom-origin-r1/);
+  assert.match(page, /preview-viewport\.js\?v=20261209-wisdom-origin-r1/);
+  assert.match(page, /output-header\.css\?v=20261209-shared-frame-r1/);
+  assert.match(page, /output-integrity\.css\?v=20261209-shared-frame-r1/);
   assert.match(page, /typography\.js\?v=20261208-wisdom-typography-r1/);
   assert.match(page, /wisdom-output\.css\?v=20261208-wisdom-single-style-r4/);
   assert.doesNotMatch(page, /editorial-output\.css/);
