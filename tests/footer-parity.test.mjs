@@ -12,9 +12,10 @@ test('all Wisdom outputs use the same DOM contract and shared view', () => {
   assert.match(page, /editorial-output\.js\?v=20261209-wisdom-geometry-r2/);
   assert.match(page, /preview-viewport\.js\?v=20261209-wisdom-origin-r1/);
   assert.match(page, /output-header\.css\?v=20261209-shared-header-footer-r1/);
-  assert.match(page, /output-integrity\.css\?v=20261209-wisdom-style-audit-r1/);
+  assert.match(page, /output-integrity\.css\?v=20261209-web-brand-r1/);
   assert.match(page, /typography\.js\?v=20261208-wisdom-typography-r1/);
-  assert.match(page, /wisdom-output\.css\?v=20261209-wisdom-gap-r4/);
+  assert.match(page, /wisdom-output\.css\?v=20261209-web-brand-r1/);
+  assert.match(page, /web-brand\.js\?v=20261209-web-brand-r1/);
   assert.doesNotMatch(page, /editorial-output\.css/);
   assert.match(page, /wisdom-selection\.js\?v=20261208-wisdom-unified-view-r1/);
   assert.doesNotMatch(page, /wisdom-renderer\.js|assets\/published\.css/);

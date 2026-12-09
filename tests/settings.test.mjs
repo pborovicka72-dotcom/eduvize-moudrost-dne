@@ -19,9 +19,9 @@ test('public output ignores foreign local filters, including empty URL selection
 test('explicit URL filters still select the requested author',async()=>{
  const e=environment({},'?author=Autor+A');e.window.EduvizeWisdom.initDisplay();await new Promise(r=>setTimeout(r,0));assert.equal(e.nodes.author.textContent,'Autor A');
 });
-test('school/profile drafts are isolated and authenticated identity wins over query',()=>{
+test('form starts from defaults and authentication still owns profile identity',()=>{
  const e=environment({'eduvize-wisdom-v4':JSON.stringify({topics:['legacy']})},'?edu-profile='+'c'.repeat(32));let profile='a'.repeat(32),school='b'.repeat(32);
- e.window.EduvizeAdminAuth={status:()=>({schoolId:school,profileId:profile})};const s=e.window.EduvizeWisdomSettings,k=s.storageKey();e.data.set(k,JSON.stringify({topics:['own']}));assert.equal(e.window.EduvizeWisdom.read().topics[0],'own');
+ e.window.EduvizeAdminAuth={status:()=>({schoolId:school,profileId:profile})};const s=e.window.EduvizeWisdomSettings,k=s.storageKey();e.data.set(k,JSON.stringify({topics:['own']}));assert.equal(e.window.EduvizeWisdom.read().topics.length,0);
  profile='d'.repeat(32);assert.notEqual(s.storageKey(),k);assert.equal(e.window.EduvizeWisdom.read().topics.length,0);assert.throws(()=>s.assertContext(k));
  school='e'.repeat(32);assert.notEqual(s.storageKey(),k);
 });
