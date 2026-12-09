@@ -6,7 +6,7 @@ const published=fs.readFileSync(new URL('../assets/published.js',import.meta.url
 test('one shared Wisdom view owns all output formatting',()=>{
  for(const page of ['index.html','signage.html','published.html']){
   const html=fs.readFileSync(new URL('../'+page,import.meta.url),'utf8');
-  assert.match(html,/design-system\/wisdom-output\.css\?v=20261209-wisdom-gap-r2/);
+  assert.match(html,/design-system\/wisdom-output\.css\?v=20261209-wisdom-gap-r3/);
   assert.match(html,/design-system\/editorial-output\.js\?v=20261209-wisdom-geometry-r2/);
   assert.doesNotMatch(html,/assets\/(?:published\.css|wisdom-renderer\.js)/);
   assert.match(html,/class="footer edu-output-footer"/);
