@@ -13,5 +13,8 @@ config.topics.push('Other');presentation.mode='kiosk';
 assert.equal(draft.payload.topics.length,1);assert.equal(draft.presentation.mode,'web');
 await assert.rejects(window.EduvizeWisdomOutputAdapter.draft(presentation),/uložte/);
 await assert.rejects(window.EduvizeWisdomOutputAdapter.draft({mode:'web'},config),/uložte/);
+const interactive={mode:'web',geometry:null,interaction:'interactive',kioskLayout:null};
+const interactiveConfig={...config,presentation:interactive};
+await assert.rejects(window.EduvizeWisdomOutputAdapter.draft(interactive,interactiveConfig),/pouze automatické zobrazování/);
 config.values.dailyCount='4';await assert.rejects(window.EduvizeWisdomOutputAdapter.draft(presentation,config),/Neplatné/);
 console.log('Wisdom saved native payload bridge passed');
