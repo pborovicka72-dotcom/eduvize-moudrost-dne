@@ -5,6 +5,7 @@
   if(!config)throw Object.assign(Error('Nejprve uložte nastavení do Eduvize.'),{code:'SETTINGS_REQUIRED'});
   root.EduvizeWisdomSettings.validate(config);
   if(canonical(config.presentation)!==canonical(presentation))throw Object.assign(Error('Nejprve uložte vybraný režim výstupu do Eduvize.'),{code:'SETTINGS_REQUIRED'});
+  if(presentation?.interaction!=='display')throw Object.assign(Error('Moudrost dne podporuje pouze automatické zobrazování.'),{code:'INVALID_PRESENTATION'});
   const v=config.values;
   return {schemaVersion:1,payloadVersion:1,presentation:structuredClone(presentation),payload:{
    audience:v.audience,dailyCount:Number(v.dailyCount),authorRepeat:v.authorRepeat,
