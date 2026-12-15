@@ -25,7 +25,7 @@ function initDisplay(){
   if(event.source!==window.parent||event.origin!==location.origin||event.data?.type!=='eduvize-wisdom-preview-segment')return;
   let next;try{next=new URL(event.data.url)}catch{return}
   if(next.origin!==location.origin||next.pathname!==location.pathname||next.searchParams.get('preview')!=='1'||next.searchParams.get('ev_inner')!=='1'||next.searchParams.get('viewMode')!=='nsp')return;
-  const identity=url=>{const copy=new URL(url.href);for(const key of ['orientation','style','block','segment_orientation','segment_style','segment_block'])copy.searchParams.delete(key);copy.searchParams.sort();return copy.href;};
+  const identity=url=>{const copy=new URL(url.href);for(const key of ['orientation','style','block','segment_orientation','segment_style','segment_block','interaction','paging'])copy.searchParams.delete(key);copy.searchParams.sort();return copy.href;};
   if(identity(next)!==identity(new URL(location.href)))return;
   history.replaceState(null,'',next.href);
   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
