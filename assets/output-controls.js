@@ -6,8 +6,7 @@
  const error=(code,message)=>{throw Object.assign(new Error(message),{code});};
  function presentation(config){
   const mode=config.values.outputType;
-  const interaction=root.EduvizeOutputModes.selection();
-  if(!['display','interactive'].includes(interaction))error('INVALID_PRESENTATION','Vyberte způsob ovládání výstupu.');
+  const interaction='display';
   let geometry=null,kioskLayout=null;
   if(mode==='nsp'){
    const segment=config.segment;
