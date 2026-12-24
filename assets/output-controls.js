@@ -6,8 +6,7 @@
  const error=(code,message)=>{throw Object.assign(new Error(message),{code});};
  function presentation(config){
   const mode=config.values.outputType;
-  const interaction=root.EduvizeOutputModes.selection();
-  if(!['display','interactive'].includes(interaction))error('INVALID_PRESENTATION','Vyberte způsob ovládání výstupu.');
+  const interaction='display';
   let geometry=null,kioskLayout=null;
   if(mode==='nsp'){
    const segment=config.segment;
@@ -75,7 +74,6 @@
     elements:{copyButton:document.getElementById('copyOutput'),openButton:document.getElementById('openOutput'),status}
    });
    adapter.outputActions=controls;
-   const local=document.getElementById('saveLocal');if(local)local.hidden=true;
    const cloudSave=document.querySelector('[data-edu-profile-save]');if(cloudSave)cloudSave.textContent='Uložit nastavení';
    document.addEventListener('click',event=>{if(event.isTrusted&&event.target.closest('#allTopics,#noneTopics,#allAuthors,#noneAuthors'))document.dispatchEvent(new Event('eduvize-profile-change',{bubbles:true}));});
    // The shared action sink owns result/error text; background edits and auth initialization cannot replace it.
